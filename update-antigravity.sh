@@ -306,8 +306,26 @@ DESKTOP
 
 run_priv chmod 644 "$DESKTOP_FILE"
 
+# Remove stale user-level desktop entries that shadow /usr/share/applications/antigravity-ide.desktop
+USER_APPS_DIR="${REAL_HOME}/.local/share/applications"
+REMOVED_USER_DESKTOP=false
+for user_desktop in "${USER_APPS_DIR}/antigravity-ide.desktop" "${USER_APPS_DIR}/antigravity.desktop"; do
+    if [[ -f "$user_desktop" || -L "$user_desktop" ]]; then
+        warn "Removing stale user desktop entry that overrides system launcher: $user_desktop"
+        run_priv rm -f "$user_desktop"
+        REMOVED_USER_DESKTOP=true
+    fi
+done
+
 if command -v update-desktop-database >/dev/null 2>&1; then
     run_priv update-desktop-database /usr/share/applications 2>/dev/null || true
+    if [[ "$REMOVED_USER_DESKTOP" == true && -d "$USER_APPS_DIR" ]]; then
+        if [[ -n "${SUDO_USER:-}" && "$SUDO_USER" != "root" ]]; then
+            sudo -u "$SUDO_USER" update-desktop-database "$USER_APPS_DIR" 2>/dev/null || true
+        else
+            update-desktop-database "$USER_APPS_DIR" 2>/dev/null || true
+        fi
+    fi
 fi
 
 # 11. Optional cleanup of downloaded archive
