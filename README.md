@@ -20,7 +20,7 @@ Instead of manually extracting archives, fixing `chrome-sandbox` permissions, re
 - **Auto-Detection:** Automatically locates the newest `*Antigravity*.tar.gz` archive in your `~/Downloads` directory (respecting XDG user directories and `sudo` invocations).
 - **Safe Atomic Updates:** Verifies archive integrity and extracts to a temporary staging folder first—your existing installation is never broken if an archive is corrupted or interrupted.
 - **Ubuntu 23.10 / 24.04+ AppArmor & Sandbox Ready:** Automatically sets `root:root` ownership and `4755` SUID permissions on `chrome-sandbox` so Electron launches without sandbox errors.
-- **Conflict Resolution:** Detects and removes conflicting `antigravity` Snap installations that shadow `/usr/local/bin` in `$PATH`.
+- **Conflict Resolution:** Detects and removes conflicting `antigravity` Snap installations that shadow `/usr/local/bin` in `$PATH`, as well as stale user-level `.desktop` overrides in `~/.local/share/applications/` that shadow the system launcher.
 - **CLI Integration:** Links both `antigravity` and `antigravity-ide` to `/usr/local/bin` via the official CLI wrapper so `antigravity .` works cleanly from any terminal.
 - **Custom Antigravity × Tux Desktop Icon:** Automatically installs and configures the custom **Antigravity × Linux Tux** icon (`~/.local/share/icons/antigravity-tux.png` and `/usr/share/pixmaps/antigravity-ide.png`) and registers `/usr/share/applications/antigravity-ide.desktop` (with a *"New Empty Window"* right-click action).
 - **Version Tracking:** Displays the exact version upgrade path (e.g., `v2.5.0 -> v2.6.0`).
